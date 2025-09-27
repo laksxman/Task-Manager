@@ -9,7 +9,7 @@ export default function GroupByTabs({ value, onChange }) {
     backgroundColor: "#fff",
     padding: "4px",
     borderRadius: "6px",
-    border: "1px solid #e2e8f0", // light gray border
+    border: "1px solid #e2e8f0", 
   };
 
   const baseButtonStyle = {
@@ -22,12 +22,12 @@ export default function GroupByTabs({ value, onChange }) {
   };
 
   const activeButtonStyle = {
-    backgroundColor: "#4f46e5", // indigo-600
+    backgroundColor: "#4f46e5", 
     color: "#fff",
   };
 
   const inactiveButtonStyle = {
-    color: "#475569", // slate-600
+    color: "#475569", 
     backgroundColor: "transparent",
   };
 

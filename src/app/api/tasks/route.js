@@ -1,11 +1,7 @@
-// src/app/api/tasks/route.js
 import { NextResponse } from "next/server";
 import { v4 as uuidv4 } from "uuid";
 
-/**
- * Simple in-memory tasks store.
- * Data resets whenever the server restarts.
- */
+
 let tasks = [
   {
     id: "1",

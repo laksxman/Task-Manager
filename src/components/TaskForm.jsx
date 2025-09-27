@@ -1,4 +1,3 @@
-// src/components/TaskForm.jsx
 "use client";
 import React, { useState } from "react";
 
@@ -27,63 +26,78 @@ export default function TaskForm({ initial = {}, onSubmit, onCancel }) {
     }
   }
 
-  // common styles
+  // --- Styles ---
   const formStyle = {
     display: "flex",
     flexDirection: "column",
-    gap: "12px",
+    gap: "16px",
+    padding: "24px",
+    borderRadius: "12px",
+    backgroundColor: "#f9fafb",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+    width: "100%",
+    boxSizing: "border-box",
   };
 
   const labelStyle = {
     display: "block",
     fontSize: "14px",
-    fontWeight: 500,
-    marginBottom: "4px",
+    fontWeight: 600,
+    marginBottom: "6px",
+    color: "#374151",
   };
 
   const inputStyle = {
     width: "100%",
-    marginTop: "4px",
-    padding: "8px 12px",
-    border: "1px solid #e2e8f0",
-    borderRadius: "6px",
+    padding: "10px 14px",
+    border: "1px solid #d1d5db",
+    borderRadius: "8px",
     fontSize: "14px",
+    backgroundColor: "#ffffff",
+    boxSizing: "border-box",
   };
 
   const textareaStyle = {
     ...inputStyle,
-    minHeight: "80px",
+    minHeight: "90px",
+    resize: "vertical",
   };
 
+  // Grid for row inputs (assignees, labels, due date)
   const rowStyle = {
     display: "grid",
-    gridTemplateColumns: "1fr 1fr 1fr",
+    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
     gap: "12px",
   };
 
   const buttonRowStyle = {
     display: "flex",
     gap: "12px",
-    marginTop: "8px",
+    marginTop: "12px",
+    flexWrap: "wrap",
   };
 
   const primaryButtonStyle = {
-    backgroundColor: "#4f46e5", // indigo-600
-    color: "#fff",
-    padding: "8px 16px",
+    flex: "1",
+    backgroundColor: "#4f46e5",
+    color: "#ffffff",
+    padding: "10px 20px",
     border: "none",
-    borderRadius: "6px",
+    borderRadius: "8px",
     cursor: "pointer",
     fontSize: "14px",
+    transition: "background-color 0.2s ease",
   };
 
   const secondaryButtonStyle = {
-    padding: "8px 16px",
-    border: "1px solid #e2e8f0",
-    borderRadius: "6px",
-    background: "transparent",
+    flex: "1",
+    padding: "10px 20px",
+    border: "1px solid #d1d5db",
+    borderRadius: "8px",
+    backgroundColor: "#f3f4f6",
     cursor: "pointer",
     fontSize: "14px",
+    transition: "background-color 0.2s ease",
   };
 
   return (
@@ -109,23 +123,25 @@ export default function TaskForm({ initial = {}, onSubmit, onCancel }) {
 
       <div style={rowStyle}>
         <div>
-          <label style={labelStyle}>Assignees (comma separated)</label>
+          <label style={labelStyle}>Assignees</label>
           <input
             value={assignees}
             onChange={(e) => setAssignees(e.target.value)}
             style={inputStyle}
+            placeholder="Comma separated"
           />
         </div>
         <div>
-          <label style={labelStyle}>Labels (comma separated)</label>
+          <label style={labelStyle}>Labels</label>
           <input
             value={labels}
             onChange={(e) => setLabels(e.target.value)}
             style={inputStyle}
+            placeholder="Comma separated"
           />
         </div>
         <div>
-          <label style={labelStyle}>Due date</label>
+          <label style={labelStyle}>Due Date</label>
           <input
             type="date"
             value={dueDate}

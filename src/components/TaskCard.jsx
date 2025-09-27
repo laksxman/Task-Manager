@@ -1,102 +1,114 @@
-// src/components/TaskCard.jsx
 "use client";
 import React from "react";
 
 export default function TaskCard({ task, onToggleComplete, onDelete }) {
   const cardStyle = {
-    backgroundColor: "#fff",
-    padding: "16px",
-    borderRadius: "8px",
-    boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
-    border: "1px solid #e2e8f0", // light gray border
-    marginBottom: "12px",
+    backgroundColor: "#fefefe", 
+    padding: "18px",
+    borderRadius: "12px",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
+    border: "1px solid #e5e7eb",
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "16px",
+  };
+
+  const leftStyle = {
+    flex: 1,
   };
 
   const headerStyle = {
-    display: "flex",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-  };
-
-  const titleStyle = {
+    margin: 0,
     fontWeight: 600,
     textDecoration: task.completed ? "line-through" : "none",
-    color: task.completed ? "#94a3b8" : "#000", // slate-400 if completed
-    margin: 0,
+    color: task.completed ? "#94a3b8" : "#111827",
+    fontSize: "16px",
   };
 
   const descriptionStyle = {
     fontSize: "14px",
-    color: "#475569", // slate-600
-    marginTop: "4px",
+    color: "#4b5563", 
+    marginTop: "6px",
   };
 
   const labelContainerStyle = {
     display: "flex",
     flexWrap: "wrap",
     gap: "8px",
-    marginTop: "8px",
+    marginTop: "10px",
   };
 
   const labelStyle = {
     fontSize: "12px",
-    padding: "2px 8px",
-    borderRadius: "4px",
-    backgroundColor: "#f1f5f9", // slate-100
+    padding: "3px 10px",
+    borderRadius: "6px",
+    backgroundColor: "#e0e7ff", 
+    color: "#3730a3", 
+    fontWeight: 500,
   };
 
   const metaStyle = {
-    marginTop: "8px",
+    marginTop: "10px",
     fontSize: "12px",
-    color: "#64748b", // slate-500
+    color: "#6b7280", 
   };
 
   const buttonContainerStyle = {
     display: "flex",
     flexDirection: "column",
-    gap: "8px",
+    gap: "10px",
     marginLeft: "16px",
   };
 
   const buttonStyle = {
     fontSize: "14px",
-    padding: "6px 12px",
-    border: "1px solid #e2e8f0",
-    borderRadius: "4px",
-    backgroundColor: "transparent",
+    padding: "8px 14px",
+    border: "none",
+    borderRadius: "8px",
     cursor: "pointer",
+    backgroundColor: "#4f46e5",
+    color: "#fff",
+    transition: "background-color 0.2s ease",
   };
 
   const deleteButtonStyle = {
     ...buttonStyle,
-    color: "#dc2626", // red-600
+    backgroundColor: "#ef4444", 
   };
 
   return (
     <div style={cardStyle}>
-      <div style={headerStyle}>
-        <div>
-          <h4 style={titleStyle}>{task.title}</h4>
-          <p style={descriptionStyle}>{task.description}</p>
-          <div style={labelContainerStyle}>
-            {task.labels?.map((l) => (
-              <span key={l} style={labelStyle}>
-                {l}
-              </span>
-            ))}
-          </div>
-          <div style={metaStyle}>
-            Due: {task.dueDate || "—"} • {task.assignees?.join(", ") || "Unassigned"}
-          </div>
+      <div style={leftStyle}>
+        <h4 style={headerStyle}>{task.title}</h4>
+        <p style={descriptionStyle}>{task.description}</p>
+        <div style={labelContainerStyle}>
+          {task.labels?.map((l) => (
+            <span key={l} style={labelStyle}>
+              {l}
+            </span>
+          ))}
         </div>
-        <div style={buttonContainerStyle}>
-          <button onClick={() => onToggleComplete(task)} style={buttonStyle}>
-            {task.completed ? "Undo" : "Done"}
-          </button>
-          <button onClick={() => onDelete(task)} style={deleteButtonStyle}>
-            Delete
-          </button>
+        <div style={metaStyle}>
+          Due: {task.dueDate || "—"} • {task.assignees?.join(", ") || "Unassigned"}
         </div>
+      </div>
+      <div style={buttonContainerStyle}>
+        <button
+          onClick={() => onToggleComplete(task)}
+          style={buttonStyle}
+          onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#4338ca"}
+          onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#4f46e5"}
+        >
+          {task.completed ? "Undo" : "Done"}
+        </button>
+        <button
+          onClick={() => onDelete(task)}
+          style={deleteButtonStyle}
+          onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#b91c1c"}
+          onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#ef4444"}
+        >
+          Delete
+        </button>
       </div>
     </div>
   );
